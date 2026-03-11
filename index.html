@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta property="og:title" content="Учим английский без ебаного стресса" />
+  <meta property="og:description" content="Забудь про правила — учись говорить как нормальный человек." />
+  <meta property="og:image" content="./img.png" />
+  <meta property="og:type" content="website" />
+
+  <!-- Telegram / Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Course — Агрессивный лендинг</title>
+  <style>
+    :root {
+      --bg: #efe7db;
+      --sand: #f7f1e7;
+      --surface: rgba(255,255,255,0.58);
+      --surface-strong: rgba(255,255,255,0.76);
+      --surface-border: rgba(255,255,255,0.72);
+      --text: #2b2119;
+      --muted: #6d5d52;
+      --accent: #ff7a1a;
+      --accent-2: #ffb36b;
+      --palm: #2f6f5e;
+      --sea: #4ea7b8;
+      --shadow: 0 20px 50px rgba(80, 58, 35, 0.14);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,179,107,.55), transparent 28%),
+        radial-gradient(circle at 90% 0%, rgba(78,167,184,.28), transparent 24%),
+        linear-gradient(180deg, #f7f0e4 0%, #efe4d4 50%, #e8dccd 100%);
+      line-height: 1.5;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,.12)),
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.18), transparent 20%),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,.12), transparent 24%);
+      opacity: .8;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      color: var(--palm);
+      font-weight: 800;
+      font-size: 14px;
+      backdrop-filter: blur(22px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 28px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0 26px;
+    }
+
+    .brand {
+      font-weight: 950;
+      letter-spacing: -.03em;
+      font-size: 22px;
+      color: var(--text);
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 22px;
+      border-radius: 18px;
+      text-decoration: none;
+      font-weight: 850;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--surface-border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.06fr .94fr;
+      align-items: center;
+      gap: 28px;
+      padding-top: 18px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 88px);
+      line-height: .93;
+      margin: 18px 0 16px;
+      letter-spacing: -.055em;
+      max-width: 10ch;
+    }
+
+    .accent { color: var(--accent); }
+
+    .lead {
+      font-size: clamp(18px, 2.5vw, 24px);
+      color: #3f3026;
+      max-width: 42rem;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .sublead {
+      max-width: 40rem;
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 24px 0 28px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 12px;
+      max-width: 700px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 22px;
+      padding: 16px;
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .hero-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,.56), rgba(255,255,255,.38));
+      border: 1px solid var(--surface-border);
+      border-radius: 36px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      min-height: 640px;
+      backdrop-filter: blur(28px);
+    }
+
+    .hero-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-card::after {
+      content: "Автор курса";
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.66);
+      border: 1px solid rgba(255,255,255,.76);
+      font-weight: 800;
+      backdrop-filter: blur(16px);
+      color: var(--text);
+    }
+
+    section { padding: 36px 0; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4.2vw, 52px);
+      line-height: 1.02;
+      letter-spacing: -.04em;
+      margin: 0;
+      max-width: 12ch;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 38rem;
+      margin: 0;
+    }
+
+    .grid-4, .grid-3, .grid-2 {
+      display: grid;
+      gap: 16px;
+    }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.38));
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      min-height: 100%;
+      backdrop-filter: blur(22px);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .checklist, .steps, .plain-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .checklist li, .plain-list li, .steps li {
+      padding: 18px 18px 18px 54px;
+      position: relative;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.58), rgba(255,255,255,.34));
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .checklist li::before,
+    .plain-list li::before,
+    .steps li::before {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(255,122,26,.35);
+    }
+
+    .plain-list li::before { content: "!"; }
+    .checklist li::before { content: "✓"; }
+    .steps li:nth-child(1)::before { content: "1"; }
+    .steps li:nth-child(2)::before { content: "2"; }
+    .steps li:nth-child(3)::before { content: "3"; }
+
+    .meme {
+      text-align: center;
+      padding: 34px;
+      font-size: clamp(24px, 4vw, 44px);
+      font-weight: 950;
+      line-height: 1.08;
+      letter-spacing: -.04em;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,179,107,.6), transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(78,167,184,.22), transparent 35%),
+        linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.38));
+      border-radius: 38px;
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+    }
+
+    .meme small {
+      display: block;
+      color: var(--muted);
+      font-size: .42em;
+      font-weight: 700;
+      margin-top: 16px;
+      letter-spacing: 0;
+    }
+
+    .review {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stars {
+      color: #ff9d2a;
+      font-size: 20px;
+      letter-spacing: .15em;
+    }
+
+    .review p { font-size: 18px; color: var(--text); }
+
+    .cta-banner {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 16px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.42));
+      border: 1px solid var(--surface-border);
+      border-radius: 38px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(26px);
+    }
+
+    .cta-banner h2 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 4.8vw, 56px);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+    }
+
+    .cta-banner p {
+      margin: 0;
+      color: #4b3c31;
+      max-width: 40rem;
+      font-size: 18px;
+    }
+
+    .contacts {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.58);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    footer {
+      padding: 26px 0 90px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 50;
+      background: rgba(255,255,255,0.64);
+      border: 1px solid rgba(255,255,255,.8);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(24px);
+      border-radius: 24px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sticky-bar strong {
+      font-size: 15px;
+      line-height: 1.2;
+      max-width: 22ch;
+    }
+
+    .sticky-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .cta-banner, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .hero-card { min-height: 440px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .stats { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .nav { flex-direction: column; align-items: stretch; }
+      .nav-actions, .hero-cta, .sticky-actions { flex-direction: column; }
+      .btn { width: 100%; }
+      .sticky-bar { padding: 14px; flex-direction: column; align-items: stretch; }
+      .sticky-bar strong { max-width: none; }
+      .hero { padding-bottom: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="container">
+      <nav class="nav">
+        <div class="brand">English <span>Course</span></div>
+        <div class="nav-actions">
+          <a class="btn btn-secondary" href="#program">Как проходят уроки</a>
+          <a class="btn btn-primary" href="#contacts">Записаться</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <span class="badge">Живой английский • Онлайн и офлайн • Для детей и подростков</span>
+          <h1>Учим английский <span class="accent">без ебучего стресса, сука!</span></h1>
+          <p class="lead">Забудь про бесконечную зубрёжку — учись говорить так, как делают нормальные люди, мудила.</p>
+          <p class="sublead">Интерактивные уроки, разговорная практика, понятные объяснения и препод, который не душит теорией. Только то, что реально помогает тебе заговорить, мудила!</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#contacts">Записаться на урок</a>
+            <a class="btn btn-secondary" href="https://t.me/levelonovich" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><strong>1 на 1</strong><span>Индивидуальные занятия под твой темп</span></div>
+            <div class="stat"><strong>Онлайн / офлайн</strong><span>Гибкий формат без ебучей бюрократии, блядь!</span></div>
+            <div class="stat"><strong>С упором на речь</strong><span>Меньше сухой теории, больше практики - вот что тебе нужно, мудак!</span></div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img src="./img.png" alt="Преподаватель английского курса" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="badge">Reality check</p>
+            <h2 class="section-title">Почему английский до сих пор не пошёл, хуесос?</h2>
+          </div>
+          <p class="section-desc">Обычно проблема не в тебе, а в формате: слишком скучно, слишком сложно, слишком мало практики. Здесь всё наоборот, еблан!</p>
+        </div>
+
+        <ul class="plain-list grid-2">
+          <li>Не можешь спокойно ебать поговорить с иностранцем, даже если что-то уже учил, хуесос? </li>
+          <li>Годами «учишь язык», а на деле всё равно молчишь, мудила.</li>
+          <li>Переводишь шутки, мемы и сторис через переводчик, вместо того чтобы понимать сразу, стыд ебаный!</li>
+          <li>Стесняешься говорить, потому что боишься ошибиться, блядь.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="meme">
+          Ты учишь английский уже 5 лет…<br />
+          а мемы всё ещё переводишь через Google Translate, еблан!  
+
+          <small>Пора это прекратить и начать говорить по-настоящему, пиздюк!</small>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="badge">Почему это работает</p>
+            <h2 class="section-title">Уроки, после которых появляется результат, сука!</h2>
+          </div>
+          <p class="section-desc">Фокус на навыке, который действительно нужен: понимать, отвечать, поддерживать разговор и не зависеть от переводчика, ебать!</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Без скучной перегрузки</h3>
+            <p>Только понятные объяснения и практика без ощущения, что ты снова попал на ебучий школьный урок, мудак.</p>
+          </article>
+          <article class="card">
+            <h3>Живой английский</h3>
+            <p>Работаем с реальными фразами, живой речью и естественным произношением, а не только с упражнениями из учебника, блядь!</p>
+          </article>
+          <article class="card">
+            <h3>Индивидуальный темп</h3>
+            <p>Программа подстраивается под твой уровень, цель и темп, чтобы прогресс был заметен уже с первых занятий, пидорас!</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="program">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="badge">3 простых шага</p>
+            <h2 class="section-title">Как проходят уроки</h2>
+          </div>
+          <p class="section-desc">Без сложного онбординга и формальностей — быстро определяем точку А и начинаем двигаться к точке B, мудила.</p>
+        </div>
+
+        <ol class="steps grid-3">
+          <li>Проверяем уровень и определяем, где именно сейчас затык: речь, понимание, словарь или уверенность, блядь.</li>
+          <li>Собираем программу под твою задачу: школа, разговорный английский, путешествия или общий буст языка, ебаный рот!</li>
+          <li>Начинаем говорить с первого этапа — без лишнего страха, с постепенным ростом уверенности, пиздюк.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="badge">Результат</p>
+            <h2 class="section-title">Что получит ученик, долбоёб?</h2>
+          </div>
+          <p class="section-desc">Не абстрактные «знания языка», а реальный прикладной эффект, который чувствуется в жизни, сука.</p>
+        </div>
+
+        <ul class="checklist grid-2">
+      <li>Начнёт пиздеть без постоянного стеснения и внутреннего стопа, мудак.</li>  
+      <li>Станет увереннее при общении и перестанет бояться ошибок, ахуеть.</li>  
+      <li>Сможет блядь путешествовать и решать бытовые вопросы без паники.</li>  
+      <li>Будет пиздеть с иностранцами без постоянной опоры на переводчик.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="badge">Кому подойдёт</p>
+            <h2 class="section-title">Для кого эти занятия, еблан?</h2>
+          </div>
+          <p class="section-desc">Формат подходит и тем, кто только начинает, и тем, кто уже учил английский, но так и не смог разговориться, хули.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card"><h3>Для детей</h3><p>С живой подачей, вовлечением и без скучного давления, сука.</p></article>
+          <article class="card"><h3>Для подростков</h3><p>Понятно, современно и без занудной подачи «как раньше», ебать!</p></article>
+          <article class="card"><h3>Для школы</h3><p>Чтобы подтянуть базу, убрать пробелы и чувствовать себя увереннее на уроках, мудила.</p></article>
+          <article class="card"><h3>Для путешествий</h3><p>Чтобы пиздеть спокойно, когда реально нужно что-то спросить или объяснить!</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="badge">Отзывы</p>
+            <h2 class="section-title">Что говорят ученики</h2>
+          </div>
+          <p class="section-desc">Коротко и по делу: когда появляется практика и нормальное объяснение, результат не заставляет себя ждать, сука.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card review">
+            <div class="stars">★★★★★</div>
+            <p>«Ребёнок начал пиздеть простыми фразами уже через пару месяцев и наконец перестал бояться английского, блядь.»</p>
+          </article>
+          <article class="card review">
+            <div class="stars">★★★★★</div>
+            <p>«Теперь я спокойно прошу дикпики и общаюсь с друзьями из-за границы без вечного переводчика, ебать.»</p>
+          </article>
+          <article class="card review">
+            <div class="stars">★★★★★</div>
+            <p>«Стало намного легче говорить вслух. Ушла зажатость, и английский перестал казаться чем-то страшным.»</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Большинство откладывает английский годами, пиздец. Результат получают те, кто начинает сейчас, хуесос!</h2>
+            <p>Первый шаг — самый важный. Запишись на занятие, и дальше станет намного проще, еблан!</p>
+          </div>
+          <div class="contacts" id="contacts">
+            <a class="contact-item" href="https://t.me/levlevonovich" target="_blank" rel="noopener noreferrer">Telegram: @levlevonovich</a>
+            <a class="contact-item" href="tel:+77077772338">Телефон: +7 707 777 23 38 (Степан)</a>
+            <a class="btn btn-primary" href="https://t.me/levlevonovich" target="_blank" rel="noopener noreferrer">Записаться на первый урок</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      English Course • Частные уроки английского для детей и подростков • Онлайн и офлайн
+    </div>
+  </footer>
+
+  <div class="sticky-bar">
+    <strong>Хочешь начать говорить на английском без лишнего стресса?</strong>
+    <div class="sticky-actions">
+      <a class="btn btn-primary" href="https://t.me/levlevonovich" target="_blank" rel="noopener noreferrer">Записаться</a>
+      <a class="btn btn-secondary" href="tel:+77077772338">Позвонить</a>
+    </div>
+  </div>
+</body>
+</html>
